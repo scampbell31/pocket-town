@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#60caf5" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Pocket Town</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="preload" href="./jersey.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./town.webp" as="image" media="(orientation: landscape)" />
+    <link rel="preload" href="./portrait.webp" as="image" media="(orientation: portrait)" />
+    <link rel="stylesheet" href="./town.css" />
+    <script src="./gate.js" defer></script>
+  </head>
+  <body>
+    <div class="scenery" aria-hidden="true"></div>
+    <div class="tools">
+      <button class="tile" id="sound" aria-label="Mute sound" title="Mute sound">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M1 7h4V5h2V3h2V2h2v16H9v-1H7v-2H5v-2H1z" />
+          <path
+            class="on"
+            d="M12 6h2v2h1v4h-1v2h-2v-2h1V8h-1zm3-3h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V7h-1V5h-1z"
+          />
+          <path class="off" d="M13 7h2v2h2V7h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V9h-2z" />
+        </svg>
+      </button>
+      <button class="tile" id="full" aria-label="Full screen" title="Full screen">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path class="on" d="M2 2h7v2H4v5H2zm16 0v7h-2V4h-5V2zM2 18v-7h2v5h5v2zm16 0h-7v-2h5v-5h2z" />
+          <path class="off" d="M9 9H2V7h5V2h2zm2 0V2h2v5h5v2zm-2 2v7H7v-5H2v-2zm2 0h7v2h-5v5h-2z" />
+        </svg>
+      </button>
+    </div>
+    <main id="gate">
+      <section class="welcome" aria-label="Pocket Town">
+        <h1><canvas class="logo" aria-label="Pocket Town">Pocket Town</canvas></h1>
+        <form class="plaque" id="unlock">
+          <div class="ornament" aria-hidden="true">
+            <i></i>
+            <svg viewBox="0 0 20 21" shape-rendering="crispEdges">
+              <path
+                fill="#402331"
+                d="M7 0h6v1h2v2h1v5h2v1h1v10h-1v1h-1v1H3v-1H2v-1H1V9h1V8h2V3h1V1h2zm1 4v1H7v3h6V5h-1V4z"
+                fill-rule="evenodd"
+              />
+              <path fill="#9696ae" d="M5 8V3h1V2h1V1h6v1h1v1h1v5h-1V4h-1V3H7v1H6v4z" />
+              <path fill="#fffbeb" d="M5 7V3h1V2h1V1h5v1H7v1H6v4z" />
+              <path fill="#d57424" d="M2 10h1V9h14v1h1v8h-1v1H3v-1H2z" />
+              <path fill="#ffbe1e" d="M2 10h1V9h14v7h-1v1H2z" />
+              <path fill="#ffe971" d="M2 10h1V9h13v2H4v5H2z" />
+              <path fill="#ffffe5" d="M3 10h3v1H4v2H3z" />
+              <path fill="#402331" d="M9 11h2v1h1v2h-1v3H9v-3H8v-2h1z" />
+            </svg>
+            <i></i>
+          </div>
+          <label for="pin">Enter your PIN</label>
+          <div class="pin-fields">
+            <div id="digits" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <input
+              id="pin"
+              type="password"
+              autocomplete="off"
+              inputmode="numeric"
+              enterkeyhint="go"
+              aria-describedby="hint"
+              pattern="[0-9]*"
+              maxlength="6"
+            />
+          </div>
+          <p id="hint" role="status">Ask your tutor for your 6-digit PIN.</p>
+          <button class="action green play" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 10 12">
+              <path fill="currentColor" d="M0 0h2v1h2v1h2v1h2v2h2v2H8v2H6v1H4v1H2v1H0z" />
+            </svg>
+            <span>Play</span>
+          </button>
+        </form>
+        <noscript>Enable JavaScript to play Pocket Town.</noscript>
+      </section>
+    </main>
+    <div id="game"></div>
+  </body>
+</html>
